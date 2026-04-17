@@ -1,0 +1,213 @@
+:root {
+    --bg: #f6f1fb;
+    --panel: #ffffff;
+    --panel-soft: #f1eef5;
+    --primary: #8f72d9;
+    --primary-strong: #7958cf;
+    --text: #2a2438;
+    --muted: #7b748b;
+    --danger: #e06666;
+    --ring-size: 653.45;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+    background:
+        radial-gradient(circle at top left, rgba(143, 114, 217, 0.18), transparent 30%),
+        linear-gradient(180deg, #fbf8ff 0%, var(--bg) 100%);
+    color: var(--text);
+}
+
+.app-shell {
+    width: min(100%, 520px);
+    min-height: 100vh;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 18px 60px rgba(84, 69, 121, 0.12);
+}
+
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+}
+
+.top-bar h1 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.window-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.window-actions button {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 1rem;
+}
+
+.window-actions button:last-child:hover {
+    background: var(--danger);
+    color: #fff;
+}
+
+.content {
+    display: grid;
+    gap: 28px;
+    padding: 24px;
+}
+
+.phase-label {
+    margin: 0;
+    text-align: center;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.timer-panel {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 260px;
+    height: 260px;
+    margin: 0 auto;
+}
+
+.progress-ring {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.progress-ring-track,
+.progress-ring-fill {
+    fill: none;
+    stroke-width: 14;
+    stroke-linecap: round;
+}
+
+.progress-ring-track {
+    stroke: #ece4fa;
+}
+
+.progress-ring-fill {
+    stroke: var(--primary);
+    stroke-dasharray: var(--ring-size);
+    stroke-dashoffset: var(--ring-size);
+    transition: stroke-dashoffset 0.35s ease;
+}
+
+.timer-value {
+    position: absolute;
+    font-size: clamp(3rem, 9vw, 4.25rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+}
+
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+.actions button {
+    min-width: 140px;
+    padding: 16px 24px;
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.actions button:hover {
+    transform: translateY(-1px);
+}
+
+.primary-button {
+    border: 0;
+    color: #fff;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-strong) 100%);
+    box-shadow: 0 12px 28px rgba(143, 114, 217, 0.28);
+}
+
+.secondary-button {
+    border: 2px solid rgba(143, 114, 217, 0.5);
+    background: #fff;
+    color: var(--primary-strong);
+}
+
+.notice {
+    min-height: 1.5em;
+    margin: 0;
+    text-align: center;
+    color: var(--primary-strong);
+    font-weight: 600;
+}
+
+.stats-card {
+    padding: 20px;
+    border-radius: 24px;
+    background: var(--panel-soft);
+}
+
+.stats-card h2 {
+    margin: 0 0 16px;
+    font-size: 1rem;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.stats-value {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.stats-label {
+    margin: 6px 0 0;
+    color: var(--muted);
+}
+
+@media (max-width: 560px) {
+    .app-shell {
+        width: 100%;
+    }
+
+    .content {
+        padding: 20px 16px 24px;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .actions button {
+        width: 100%;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}

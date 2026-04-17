@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ポモドーロタイマー</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="top-bar">
+            <h1>ポモドーロタイマー</h1>
+            <div class="window-actions" aria-hidden="true">
+                <button type="button">−</button>
+                <button type="button">□</button>
+                <button type="button">×</button>
+            </div>
+        </header>
+
+        <main class="content">
+            <p class="phase-label" id="phaseLabel">作業中</p>
+
+            <section class="timer-panel" aria-label="タイマー">
+                <svg class="progress-ring" viewBox="0 0 240 240" role="img" aria-label="進捗リング">
+                    <circle class="progress-ring-track" cx="120" cy="120" r="104"></circle>
+                    <circle class="progress-ring-fill" cx="120" cy="120" r="104"></circle>
+                </svg>
+                <div class="timer-value" id="timerText">25:00</div>
+            </section>
+
+            <section class="actions" aria-label="操作">
+                <button type="button" class="primary-button" id="startButton">開始</button>
+                <button type="button" class="secondary-button" id="resetButton">リセット</button>
+            </section>
+
+            <p class="notice" id="notice" aria-live="polite"></p>
+
+            <section class="stats-card" aria-label="今日の進捗">
+                <h2>今日の進捗</h2>
+                <div class="stats-grid">
+                    <div>
+                        <p class="stats-value" id="completedSessions">0</p>
+                        <p class="stats-label">完了</p>
+                    </div>
+                    <div>
+                        <p class="stats-value" id="focusTime">0時間0分</p>
+                        <p class="stats-label">集中時間</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

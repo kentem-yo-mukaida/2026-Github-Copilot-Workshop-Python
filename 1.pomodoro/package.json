@@ -1,0 +1,8 @@
+{
+  "name": "pomodoro-timer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:frontend": "node --test tests/test_pomodoro_core.mjs"
+  }
+}
